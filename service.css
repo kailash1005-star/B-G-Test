@@ -1,0 +1,143 @@
+/* ============================================================
+   BLACK & GREY HR — SERVICE PAGE SYSTEM
+   Shared layout for the individual service pages, built on the
+   AIDA framework. Reuses tokens + premium layer; load AFTER
+   styles.css + premium.css.
+   ============================================================ */
+
+/* ---- breadcrumb ---- */
+.crumb{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:.8rem;color:var(--ash);letter-spacing:.01em}
+.crumb a{color:var(--ash);transition:color .2s}
+.crumb a:hover{color:var(--amber)}
+.crumb .sep{opacity:.45}
+.crumb .here{color:#C9C9CE}
+
+/* ---- ATTENTION: service hero ---- */
+.svc-hero{position:relative;overflow:hidden;padding-top:clamp(2.4rem,5vw,3.6rem);padding-bottom:clamp(3.5rem,6vw,5.5rem)}
+.svc-hero .wrap{position:relative;z-index:2}
+.svc-hero .arc{width:640px;height:640px;right:-210px;top:-190px;background:none;border:2px solid var(--amber);opacity:.5}
+body[data-arc="restrained"] .svc-hero .arc{opacity:.3}
+.svc-hero-grid{display:grid;grid-template-columns:1.32fr .68fr;gap:clamp(2rem,5vw,4rem);align-items:end;margin-top:1.6rem}
+.svc-hero .svc-eyebrow{margin-bottom:1.2rem}
+.svc-hero h1{font-size:clamp(2.4rem,5vw,4rem);line-height:1.0;color:#fff;letter-spacing:-0.025em}
+.svc-hero h1 .amber-word{text-shadow:0 0 26px rgba(215,170,90,.3)}
+.svc-hero .lede{color:#C2C2C7;margin-top:1.4rem;max-width:50ch}
+.svc-hero .hero-ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+
+/* hero aside — the promise / quick facts card */
+.svc-aside{background:rgba(255,255,255,.02);border:1px solid var(--graphite);border-radius:var(--radius-lg);padding:clamp(1.4rem,2.5vw,1.9rem)}
+.svc-aside .sa-k{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:1rem}
+.svc-aside ul{display:flex;flex-direction:column;gap:.85rem}
+.svc-aside li{display:flex;gap:.7rem;align-items:flex-start;font-size:.96rem;color:#D4D4D9;line-height:1.4}
+.svc-aside li svg{flex:0 0 auto;margin-top:3px;color:var(--amber)}
+@media (max-width:880px){.svc-hero-grid{grid-template-columns:1fr}}
+
+/* ---- INTEREST: the challenge ---- */
+.svc-problem{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+@media (max-width:880px){.svc-problem{grid-template-columns:1fr}}
+.svc-problem .p-lead h2{font-size:clamp(1.9rem,3.4vw,2.7rem)}
+.svc-problem .p-body p{color:var(--slate);font-size:1.05rem;line-height:1.6}
+.svc-problem .p-body p + p{margin-top:1rem}
+.pain-list{display:flex;flex-direction:column;gap:.7rem;margin-top:1.4rem}
+.pain-list li{display:flex;gap:.7rem;align-items:flex-start;color:var(--slate);font-size:1rem}
+.pain-list li::before{content:"";flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--amber);margin-top:.55rem}
+
+/* ---- DESIRE: process steps ---- */
+.svc-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4) var(--s3);counter-reset:step}
+@media (max-width:880px){.svc-steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.svc-steps{grid-template-columns:1fr}}
+.svc-step{position:relative;padding-top:3rem}
+.svc-step::before{counter-increment:step;content:counter(step,decimal-leading-zero);
+  position:absolute;top:0;left:0;font-family:var(--serif);font-style:italic;font-size:1.9rem;line-height:1;color:var(--amber-deep)}
+.svc-step::after{content:"";position:absolute;top:.9rem;left:2.6rem;right:-.75rem;height:1px;background:var(--mist)}
+.svc-steps .svc-step:last-child::after,.svc-steps .svc-step:nth-child(4n)::after{display:none}
+.band-dark .svc-step::after{background:var(--graphite)}
+.svc-step h3{font-size:1.18rem;margin-bottom:.4rem}
+.svc-step p{color:var(--slate);font-size:.94rem;line-height:1.5}
+.band-dark .svc-step p{color:#A9A9AE}
+@media (max-width:880px){.svc-step::after{display:none}}
+
+/* ---- DESIRE: benefits / what you get ---- */
+.svc-benefits{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 2.6rem}
+@media (max-width:680px){.svc-benefits{grid-template-columns:1fr}}
+.svc-benefit{display:flex;gap:1rem;align-items:flex-start}
+.svc-benefit .bi{flex:0 0 auto;width:38px;height:38px;border-radius:11px;background:#fbfaf7;border:1px solid var(--mist);display:grid;place-items:center;color:var(--ink);transition:.35s var(--ease)}
+.svc-benefit .bi svg{width:19px;height:19px}
+.svc-benefit:hover .bi{background:var(--ink);color:var(--amber);border-color:var(--ink)}
+.band-dark .svc-benefit .bi{background:rgba(255,255,255,.04);border-color:var(--graphite);color:#fff}
+.band-dark .svc-benefit:hover .bi{background:#fff;color:var(--black);border-color:#fff}
+.svc-benefit h4{font-family:var(--sans);font-weight:700;font-size:1.04rem;margin-bottom:.25rem;letter-spacing:-0.01em}
+.svc-benefit p{color:var(--slate);font-size:.94rem;line-height:1.5}
+.band-dark .svc-benefit h4{color:#fff}
+.band-dark .svc-benefit p{color:#A9A9AE}
+
+/* ---- DESIRE: proof stats ---- */
+.svc-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--s4);align-items:start}
+.svc-stat .num{font-family:var(--serif);font-size:clamp(2.4rem,4.2vw,3.4rem);line-height:1;color:#fff;font-weight:500;font-variant-numeric:tabular-nums}
+.svc-stat .num .amber-word{font-style:normal}
+.svc-stat .lbl{font-size:.88rem;color:#A9A9AE;margin-top:.5rem;line-height:1.35;max-width:20ch}
+.svc-stat .src{display:inline-block;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);border:1px solid var(--graphite);border-radius:4px;padding:2px 7px;margin-top:.6rem}
+
+/* client chips */
+.client-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:var(--s4)}
+.client-chip{font-size:.9rem;font-weight:600;color:#D4D4D9;border:1px solid var(--graphite);background:rgba(255,255,255,.03);border-radius:999px;padding:.5rem 1.1rem}
+
+/* ---- ACTION: lead-gen CTA band ---- */
+.cta-band{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(160deg,#1c1c1c,#121212);
+  border:1px solid var(--graphite);border-radius:24px;padding:clamp(2.4rem,5vw,4rem);text-align:center}
+.cta-band .arc{position:absolute;width:520px;height:520px;border-radius:50%;border:2px solid var(--amber);opacity:.18;
+  right:-180px;bottom:-220px;z-index:-1}
+.cta-band .eyebrow{justify-content:center;color:var(--amber)}
+.cta-band h2{font-size:clamp(1.9rem,3.6vw,2.8rem);color:#fff;max-width:20ch;margin:.8rem auto 0}
+.cta-band .lede{color:#B7B7BC;margin:1rem auto 0;max-width:52ch}
+.cta-band .cta-actions{display:flex;gap:.9rem;flex-wrap:wrap;justify-content:center;margin-top:2rem}
+.cta-band .cta-note{margin-top:1.4rem;font-size:.84rem;color:var(--ash)}
+
+/* ============================================================
+   SALARY GUIDE — lead magnet (promo band + capture form)
+   ============================================================ */
+/* promo band (drop into any bone/white section) */
+.sg-promo{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.45fr .55fr;
+  gap:clamp(1.5rem,4vw,3rem);align-items:center;background:linear-gradient(160deg,#1d1d1d,#121212);
+  border:1px solid var(--graphite);border-radius:24px;padding:clamp(1.9rem,4vw,3.4rem)}
+.sg-promo .arc{position:absolute;width:520px;height:520px;border-radius:50%;border:2px solid var(--amber);opacity:.16;right:-160px;top:-200px;z-index:-1}
+.sg-promo .eyebrow{color:var(--amber)}
+.sg-promo h2{color:#fff;margin:.7rem 0 .8rem;max-width:18ch}
+.sg-promo p{color:#B7B7BC;max-width:52ch;margin-bottom:1.7rem}
+.sg-promo-art{display:flex;justify-content:center}
+.sg-cover{width:165px;aspect-ratio:3/4;border-radius:12px;background:linear-gradient(160deg,#272727,#161616);
+  border:1px solid var(--graphite);box-shadow:0 32px 64px -22px rgba(0,0,0,.75);position:relative;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:1.1rem;transform:rotate(-4deg);transition:transform .5s var(--ease)}
+.sg-promo:hover .sg-cover{transform:rotate(-2deg) translateY(-5px)}
+.sg-cover::before{content:"";position:absolute;left:1.1rem;top:1.1rem;width:30px;height:3px;background:var(--amber)}
+.sg-cover .scv-k{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ash)}
+.sg-cover .scv-t{font-family:var(--serif);font-size:1.15rem;color:#fff;line-height:1.1;margin-top:.25rem}
+@media (max-width:780px){.sg-promo{grid-template-columns:1fr}.sg-promo-art{display:none}}
+
+/* capture form card (sits on a dark band) */
+.sg-formcard{background:rgba(255,255,255,.03);border:1px solid var(--graphite);border-radius:var(--radius-lg);padding:clamp(1.5rem,2.6vw,2rem)}
+.sg-formcard .sg-k{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:1.1rem}
+.sg-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.sg-seg{display:flex;background:rgba(255,255,255,.06);border-radius:999px;padding:3px;gap:2px;margin-bottom:1.1rem}
+.sg-seg button{flex:1;font-size:.82rem;font-weight:600;padding:.5rem .4rem;border-radius:999px;color:#C9C9CE;transition:.25s var(--ease)}
+.sg-seg button.active{background:#fff;color:#141414;box-shadow:var(--shadow-sm)}
+.sg-formcard .field label{color:#C9C9CE}
+.sg-formcard .field input{background:rgba(255,255,255,.04);border-color:var(--graphite);color:#fff}
+.sg-formcard .field input::placeholder{color:#76767c}
+.sg-formcard .field input:focus{border-color:var(--amber)}
+.sg-formcard .field input.err{border-color:#d97070}
+.sg-note{font-size:.78rem;color:var(--ash);margin-top:.85rem;text-align:center;line-height:1.5}
+.sg-note a{color:#C9C9CE;text-decoration:underline}
+.sg-thanks{text-align:center;padding:.5rem 0 .3rem}
+.sg-thanks .sg-tick{width:58px;height:58px;border-radius:50%;background:var(--amber);color:var(--black);display:grid;place-items:center;margin:0 auto 1.1rem}
+.sg-thanks h3{color:#fff;font-size:1.45rem;margin-bottom:.5rem}
+.sg-thanks p{color:#B7B7BC;max-width:34ch;margin-inline:auto}
+
+/* small related-services strip */
+.svc-related{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+@media (max-width:780px){.svc-related{grid-template-columns:1fr}}
+.svc-related a{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.3rem;
+  background:var(--white);border:1px solid var(--mist);border-radius:12px;transition:.3s var(--ease);font-family:var(--serif);font-size:1.1rem}
+.svc-related a:hover{border-color:#d8d4cc;transform:translateY(-3px);box-shadow:var(--shadow)}
+.svc-related a .ra{color:var(--amber);transition:transform .3s var(--ease)}
+.svc-related a:hover .ra{transform:translateX(4px)}

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About — Black &amp; Grey HR · Recruitment Sage</title>
+<meta name="description" content="Black & Grey HR is a specialist talent acquisition and executive search team across the UAE and the GCC. Meet the senior people, the proof and the craft behind the work." />
+<link rel="canonical" href="https://black-grey.com/about.html" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<meta name="theme-color" content="#141414" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Black &amp; Grey HR" />
+<meta property="og:title" content="About — Black &amp; Grey HR · Recruitment Sage" />
+<meta property="og:description" content="A specialist talent acquisition and executive search team across the UAE and the GCC. Meet the senior people, the proof and the craft behind the work." />
+<meta property="og:url" content="https://black-grey.com/about.html" />
+<meta property="og:image" content="https://black-grey.com/logo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="About — Black &amp; Grey HR" />
+<meta name="twitter:description" content="The senior people, the proof and the craft behind Black & Grey HR." />
+<meta name="twitter:image" content="https://black-grey.com/logo.jpg" />
+<link rel="icon" type="image/jpeg" href="logo.jpg" />
+<link rel="apple-touch-icon" href="logo.jpg" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="premium.css" />
+<style>
+  /* ---- about hero ---- */
+  .ahero{position:relative;overflow:hidden;padding-top:clamp(3.5rem,7vw,6rem);padding-bottom:clamp(3.5rem,7vw,5.5rem)}
+  .ahero .wrap{position:relative;z-index:2}
+  .ahero .arc{width:640px;height:640px;right:-220px;top:-210px;background:none;border:2px solid var(--amber);opacity:.5}
+  body[data-arc="restrained"] .ahero .arc{opacity:.3}
+  .ahero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(2rem,5vw,4rem);align-items:end}
+  .ahero h1{font-size:clamp(2.6rem,5.6vw,4.4rem);line-height:1.0;color:#fff;letter-spacing:-0.025em;max-width:15ch;margin-top:1.3rem}
+  .ahero .lede{color:#C2C2C7;margin-top:1.5rem;max-width:52ch}
+  .ahero-aside{display:flex;flex-direction:column;gap:.8rem}
+  .ahero-fact{border:1px solid var(--graphite);border-radius:12px;padding:1.1rem 1.3rem;background:rgba(255,255,255,.02)}
+  .ahero-fact .af-num{font-family:var(--serif);font-size:1.9rem;color:#fff;line-height:1}
+  .ahero-fact .af-txt{font-size:.86rem;color:#9A9AA0;margin-top:.4rem}
+  @media (max-width:880px){.ahero-grid{grid-template-columns:1fr}.ahero-aside{flex-direction:row;flex-wrap:wrap}.ahero-fact{flex:1;min-width:200px}}
+
+  /* ---- values strip ---- */
+  .values{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4)}
+  @media (max-width:880px){.values{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:520px){.values{grid-template-columns:1fr}}
+  .value h3{font-size:1.25rem;margin-bottom:.4rem}
+  .value p{color:var(--slate);font-size:.95rem}
+  .value .v-k{font-family:var(--serif);font-style:italic;font-size:1.6rem;color:var(--amber-deep);line-height:1;display:block;margin-bottom:.7rem}
+
+  /* ---- meet the team ---- */
+  .team-feature{display:grid;grid-template-columns:auto 1fr;gap:clamp(1.6rem,4vw,3.2rem);align-items:center;
+    background:var(--white);border:1px solid var(--mist);border-radius:22px;
+    padding:clamp(1.6rem,3.5vw,3rem);box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .team-feature::after{content:"";position:absolute;right:-90px;bottom:-90px;width:240px;height:240px;border-radius:50%;border:1.5px solid #efece3;z-index:0}
+  .team-feature > *{position:relative;z-index:1}
+  .team-feature .tf-photo .face{width:clamp(150px,20vw,220px);height:clamp(150px,20vw,220px);aspect-ratio:1;border-radius:50%;flex:0 0 auto}
+  .team-feature .tf-tag{font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber-deep)}
+  .team-feature .tf-name{font-size:clamp(1.6rem,2.8vw,2.1rem);line-height:1.05;margin:.5rem 0 1rem}
+  .team-feature .tf-bio{color:var(--slate);max-width:62ch;margin-bottom:1.5rem;font-size:1.02rem}
+  .team-feature .tf-actions{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap}
+  @media (max-width:680px){.team-feature{grid-template-columns:1fr;text-align:center;justify-items:center}
+    .team-feature .tf-bio{margin-inline:auto}.team-feature .tf-actions{justify-content:center}}
+
+  .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin-top:var(--s4)}
+  @media (max-width:780px){.team-grid{grid-template-columns:1fr}}
+  .team-member{display:flex;align-items:center;gap:1.1rem;background:var(--white);border:1px solid var(--mist);
+    border-radius:16px;padding:1.1rem 1.2rem;transition:transform .4s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease)}
+  .team-member:hover{transform:translateY(-4px);border-color:#e7e2d6;box-shadow:var(--shadow)}
+  .team-member .face{width:64px;height:64px;aspect-ratio:1;border-radius:50%;flex:0 0 auto}
+  .team-member .tm-name{font-family:var(--serif);font-size:1.15rem;line-height:1.1}
+  .team-member .tm-role{font-size:.82rem;color:var(--ash);margin-top:.15rem}
+</style>
+</head>
+<body data-page="about" data-nav-dark data-arc="signature">
+
+<!-- ============ ABOUT HERO ============ -->
+<section class="ahero band-dark dot-field vignette" data-hero data-screen-label="About · Hero">
+  <div class="arc"></div>
+  <div class="wrap">
+    <div class="ahero-grid">
+      <div>
+        <div class="eyebrow" data-reveal>About · Recruitment Sage · UAE &amp; the GCC</div>
+        <h1 data-reveal>We work in the <span class="amber-word">grey</span>.</h1>
+        <p class="lede" data-reveal>Black &amp; Grey HR is a specialist talent acquisition and executive search team across the UAE and the GCC. Recruitment isn't black and white — the real work happens in the grey, the judgment between a CV and a human. You get senior people and a named partner, not a portal.</p>
+      </div>
+      <div class="ahero-aside" data-reveal data-reveal-delay="1">
+        <div class="ahero-fact">
+          <div class="af-num">30</div>
+          <div class="af-txt">countries we headhunt talent from</div>
+        </div>
+        <div class="ahero-fact">
+          <div class="af-num">6</div>
+          <div class="af-txt">GCC markets served, on the ground</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VALUES / THE CRAFT ============ -->
+<section class="section band-bone" data-screen-label="About · The craft">
+  <div class="wrap">
+    <div class="shead-row" data-reveal>
+      <div class="sh-lead">
+        <div class="kicker"><span class="k-num">01</span><span class="eyebrow" style="margin:0">The craft</span></div>
+        <h2 class="h2">Four promises we hold to, on every mandate.</h2>
+      </div>
+      <div class="sh-aside">
+        <p>Fast, Precise, Confidential, Human — not a tagline, but the order of operations behind every search.</p>
+      </div>
+    </div>
+    <div class="values" data-reveal>
+      <div class="value"><span class="v-k">i</span><h3>Fast</h3><p>Senior recruiters move quickly because they already know the market and the people in it.</p></div>
+      <div class="value"><span class="v-k">ii</span><h3>Precise</h3><p>A short, considered shortlist — candidates who genuinely fit, not a flood of CVs to sift.</p></div>
+      <div class="value"><span class="v-k">iii</span><h3>Confidential</h3><p>Sensitive and leadership searches handled with complete discretion, start to finish.</p></div>
+      <div class="value"><span class="v-k">iv</span><h3>Human</h3><p>Judgment over algorithms. A named partner who represents people, not a portal that processes them.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW WE WORK — two journeys ============ -->
+<section class="section band-bone" data-screen-label="About · Two paths" style="padding-top:0">
+  <div class="wrap">
+    <div class="shead-row" data-reveal>
+      <div class="sh-lead">
+        <div class="kicker"><span class="k-num">02</span><span class="eyebrow" style="margin:0">What we do</span></div>
+        <h2 class="h2">One craft, two journeys — both led by senior people.</h2>
+      </div>
+      <div class="sh-aside">
+        <p>No call centres, no faceless portals. Whichever path you're on, a named consultant owns it end to end.</p>
+      </div>
+    </div>
+
+    <div class="feature-grid two">
+      <a class="feature-card" href="employers.html" data-reveal>
+        <span class="fc-arc"></span>
+        <div class="fc-top">
+          <span class="fc-index">01</span>
+          <span class="fc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/><path d="M3 21h18"/></svg>
+          </span>
+        </div>
+        <span class="eyebrow">For Employers</span>
+        <h3>Fill critical roles, fast.</h3>
+        <p class="fc-body">Confidential executive search, high-volume hiring and employer branding across the UAE &amp; GCC — without dropping quality or risking your brand.</p>
+        <span class="fc-link">Explore employer services <span class="fc-arrow">→</span></span>
+      </a>
+      <a class="feature-card" href="candidates.html" data-reveal data-reveal-delay="1">
+        <span class="fc-arc"></span>
+        <div class="fc-top">
+          <span class="fc-index">02</span>
+          <span class="fc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9 6.7 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>
+          </span>
+        </div>
+        <span class="eyebrow">For Candidates</span>
+        <h3>Find your next role.</h3>
+        <p class="fc-body">Live Middle East roles with a recruiter who knows your market. Always free to you — plus optional ProCareer development, kept clearly separate.</p>
+        <span class="fc-link">Explore candidate paths <span class="fc-arrow">→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROOF + TEAM (dark) ============ -->
+<section class="section band-dark dot-field" data-screen-label="About · Proof">
+  <div class="wrap">
+    <div class="shead-row" data-reveal>
+      <div class="sh-lead">
+        <div class="kicker"><span class="k-num">03</span><span class="eyebrow" style="margin:0">Proof, not promises</span></div>
+        <h2 class="h2">A senior bench with reach across the Gulf.</h2>
+      </div>
+      <div class="sh-aside">
+        <p>Ten years in-market, talent headhunted from thirty countries, and the same senior people on every mandate.</p>
+      </div>
+    </div>
+
+    <div class="metrics" data-reveal>
+      <div class="metric"><div class="num">30</div><div class="lbl">countries headhunted from</div></div>
+      <div class="metric"><div class="num">6</div><div class="lbl">GCC markets served</div></div>
+      <div class="metric"><div class="num">10<span class="amber-word">+</span></div><div class="lbl">years in the Middle East market</div><span class="demo">Demo · confirm</span></div>
+      <div class="metric"><div class="num">500<span class="amber-word">+</span></div><div class="lbl">roles filled</div><span class="demo">Demo · confirm</span></div>
+      <div class="metric"><div class="num">200<span class="amber-word">+</span></div><div class="lbl">client organizations, Fortune 500 to SME</div><span class="demo">Demo · confirm</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ MEET THE TEAM ============ -->
+<section class="section band-bone" id="team" data-screen-label="About · Team">
+  <div class="wrap">
+    <div class="shead-row" data-reveal>
+      <div class="sh-lead">
+        <div class="kicker"><span class="k-num">04</span><span class="eyebrow" style="margin:0">The differentiator</span></div>
+        <h2 class="h2">Meet the team.</h2>
+      </div>
+      <div class="sh-aside"><p>Our strength is our people. Decades of combined experience across specialist divisions — senior consultants who own your mandate end to end, never a faceless portal.</p></div>
+    </div>
+
+    <article class="team-feature" data-reveal>
+      <div class="tf-photo"><div class="ph face duotone"><span class="ph-label">PORTRAIT<br>Nevin Lewis</span></div></div>
+      <div class="tf-body">
+        <span class="tf-tag">Principal Consultant &amp; Founder</span>
+        <h3 class="tf-name">Nevin Lewis</h3>
+        <p class="tf-bio">Nevin founded Black &amp; Grey HR to do recruitment differently — senior-led, confidential and genuinely human. He leads executive search mandates personally across the UAE and the GCC, and stays the named partner on every brief from the first call to the signed offer.</p>
+        <div class="tf-actions">
+          <a class="btn btn-primary" href="employers.html#book">Book a consultation with Nevin <span class="ico">→</span></a>
+          <a class="link-quiet" href="https://wa.me/97142878379" target="_blank" rel="noopener">Message on WhatsApp <span>→</span></a>
+        </div>
+      </div>
+    </article>
+
+    <div class="team-grid" data-reveal>
+      <div class="team-member">
+        <div class="ph face duotone"></div>
+        <div><div class="tm-name">Senior Consultant</div><div class="tm-role">Executive Search · BFSI</div></div>
+      </div>
+      <div class="team-member">
+        <div class="ph face duotone"></div>
+        <div><div class="tm-name">Senior Consultant</div><div class="tm-role">Technology &amp; Digital</div></div>
+      </div>
+      <div class="team-member">
+        <div class="ph face duotone"></div>
+        <div><div class="tm-name">Talent Partner</div><div class="tm-role">Volume Hiring · Construction</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section band-carbon dot-field" data-screen-label="About · Testimonials">
+  <div class="wrap">
+    <div class="shead-row" data-reveal>
+      <div class="sh-lead">
+        <div class="kicker"><span class="k-num">05</span><span class="eyebrow" style="margin:0">In their words</span></div>
+        <h2 class="h2">Three candidates, not thirty.</h2>
+      </div>
+      <div class="sh-aside">
+        <p>The precision our clients and candidates feel — in the words they used to describe it.</p>
+      </div>
+    </div>
+
+    <div class="tcarousel" data-tcarousel data-reveal>
+      <div class="tviewport">
+        <div class="ttrack" data-ttrack>
+          <div>
+            <figure class="tcard">
+              <span class="tquote-mark">"</span>
+              <div class="t-stars">★★★★★</div>
+              <blockquote>They sent us three candidates — not thirty. Every one could have done the job. That precision saved us weeks.</blockquote>
+              <figcaption class="t-by">
+                <span class="t-avatar"></span>
+                <span><span class="t-name">HR Director</span><span class="t-role">Banking &amp; Financial Services · Dubai</span></span>
+              </figcaption>
+            </figure>
+          </div>
+          <div>
+            <figure class="tcard">
+              <span class="tquote-mark">"</span>
+              <div class="t-stars">★★★★★</div>
+              <blockquote>Discreet, fast and genuinely senior. We trusted them with a confidential leadership search and they delivered.</blockquote>
+              <figcaption class="t-by">
+                <span class="t-avatar"></span>
+                <span><span class="t-name">Talent Acquisition Lead</span><span class="t-role">Healthcare · Abu Dhabi</span></span>
+              </figcaption>
+            </figure>
+          </div>
+          <div>
+            <figure class="tcard">
+              <span class="tquote-mark">"</span>
+              <div class="t-stars">★★★★★</div>
+              <blockquote>A recruiter who actually understood my market and my goals. I felt represented, not processed.</blockquote>
+              <figcaption class="t-by">
+                <span class="t-avatar"></span>
+                <span><span class="t-name">Senior Candidate</span><span class="t-role">Product Management · Riyadh</span></span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+      <div class="tnav">
+        <div class="tprogress" data-tprogress></div>
+        <div class="row gap-sm">
+          <button class="cbtn" data-tprev aria-label="Previous testimonial">←</button>
+          <button class="cbtn" data-tnext aria-label="Next testimonial">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="section band-bone" data-screen-label="About · Closing">
+  <div class="wrap">
+    <div class="shead center" data-reveal>
+      <span class="eyebrow center">Where to next</span>
+      <h2 class="h2">Start in the grey. We'll bring the clarity.</h2>
+    </div>
+    <div class="closers" data-reveal>
+      <div class="closer hire">
+        <span class="pillar-tag" style="color:var(--amber)">Hire top talent</span>
+        <h3>Book a 30-minute consultation</h3>
+        <p class="sub">Talk to our Principal Consultant about a live mandate — in person, by phone or video.</p>
+        <a class="btn btn-primary btn-lg" href="employers.html#book" style="align-self:flex-start;margin-top:auto">Book a consultation <span class="ico">→</span></a>
+      </div>
+      <div class="closer grow">
+        <span class="pillar-tag">Advance your career</span>
+        <h3>Browse active jobs</h3>
+        <p class="sub">See live Middle East roles, or join our talent network — always free to candidates.</p>
+        <div class="row gap-sm" style="margin-top:auto;flex-wrap:wrap">
+          <a class="btn btn-ghost-light btn-lg" href="candidates.html#jobs">Browse active jobs</a>
+          <a class="link-quiet" href="candidates.html#procareer">Explore ProCareer <span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* closing split (shared with home) */
+  .closers{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+  .closer{display:flex;flex-direction:column;gap:1.2rem;padding:clamp(1.8rem,3vw,2.6rem);border-radius:var(--radius-lg)}
+  .closer.hire{background:var(--black);color:#fff}
+  .closer.grow{background:var(--white);border:1px solid var(--mist)}
+  .closer h3{font-size:1.9rem}
+  .closer.hire h3{color:#fff}
+  .closer .sub{color:var(--slate)}
+  .closer.hire .sub{color:#B7B7BC}
+  @media (max-width:780px){.closers{grid-template-columns:1fr}}
+</style>
+
+<script src="app.js"></script>
+<script src="premium.js" defer></script>
+</body>
+</html>

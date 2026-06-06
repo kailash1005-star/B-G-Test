@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ProCareer Checkout — Black &amp; Grey HR</title>
+<meta name="description" content="Secure ProCareer checkout. Career development, not a placement fee." />
+<meta name="robots" content="noindex,follow" />
+<meta name="theme-color" content="#141414" />
+<link rel="icon" type="image/jpeg" href="logo.jpg" />
+<link rel="apple-touch-icon" href="logo.jpg" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="premium.css" />
+<style>
+  .co-head{padding-top:var(--s5);padding-bottom:var(--s3)}
+  .co-lockup{display:flex;align-items:center;gap:.75rem}
+  .co-lockup .pc-mark{width:38px;height:38px;border-radius:9px;border:1.5px solid var(--amber);color:var(--amber-deep);display:grid;place-items:center;font-family:var(--serif);font-weight:600}
+  .co-lockup .pc-name{font-family:var(--serif);font-size:1.4rem;line-height:1}
+  .co-lockup .pc-by{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ash);margin-top:.15rem}
+  .secure-tag{display:inline-flex;align-items:center;gap:.5rem;font-size:.84rem;color:var(--slate);font-weight:600}
+  .secure-tag svg{color:var(--slate)}
+
+  .sum-deliver{display:flex;flex-direction:column;gap:.55rem;margin:1rem 0;padding:1rem 0;border-top:1px solid var(--mist);border-bottom:1px solid var(--mist)}
+  .sum-deliver li{display:flex;gap:.55rem;font-size:.9rem;color:var(--slate);align-items:flex-start}
+  .sum-turn{font-size:.82rem;color:var(--ash);margin-bottom:1rem}
+  .plan-switch{display:flex;gap:.4rem;margin-bottom:1.4rem}
+  .plan-switch button{flex:1;padding:.6rem;border:1px solid var(--mist);border-radius:8px;font-size:.82rem;font-weight:600;background:var(--white);transition:.2s;color:var(--slate)}
+  .plan-switch button.on{border-color:var(--ink);background:var(--ink);color:var(--bone)}
+
+  .co-success{display:none;text-align:center;max-width:620px;margin:0 auto;padding:var(--s7) 0}
+  .co-success.show{display:block;animation:rise .6s var(--ease)}
+  .co-success .tick-circle{width:72px;height:72px;border-radius:50%;background:var(--amber);color:var(--black);display:grid;place-items:center;margin:0 auto 1.5rem;font-size:2rem}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  .reassure{display:flex;gap:.6rem;align-items:flex-start;font-size:.84rem;color:var(--slate);margin-top:1rem;line-height:1.4}
+  .reassure svg{flex:0 0 auto;color:var(--amber-deep);margin-top:1px}
+</style>
+</head>
+<body data-page="procareer" data-nav-dark>
+
+<main id="checkoutMain">
+<section class="band-bone section-sm">
+  <div class="wrap">
+    <!-- checkout header -->
+    <div class="co-head row between" style="flex-wrap:wrap;gap:1rem">
+      <div class="co-lockup">
+        <span class="pc-mark">P</span>
+        <div><div class="pc-name">ProCareer</div><div class="pc-by">Secure checkout · Black &amp; Grey HR</div></div>
+      </div>
+      <span class="secure-tag">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        Secure, encrypted payment
+      </span>
+    </div>
+    <hr class="hr" />
+  </div>
+</section>
+
+<section class="band-bone" style="padding-bottom:var(--s7)">
+  <div class="wrap">
+    <div class="checkout-grid">
+      <!-- LEFT: form -->
+      <div>
+        <h1 class="h3" style="font-size:1.5rem">Your details</h1>
+        <form id="payForm" style="margin-top:var(--s3)">
+          <div class="field-2">
+            <div class="field"><label for="c-first">First name</label><input id="c-first" required placeholder="First name" /></div>
+            <div class="field"><label for="c-last">Last name</label><input id="c-last" required placeholder="Last name" /></div>
+          </div>
+          <div class="field"><label for="c-email">Email — where we'll send your deliverables</label><input id="c-email" type="email" required placeholder="name@email.com" /></div>
+          <div class="field"><label for="c-phone">Mobile (UAE / GCC)</label><input id="c-phone" placeholder="+971 5x xxx xxxx" /></div>
+
+          <h2 class="h4" style="margin-top:var(--s4);margin-bottom:var(--s2);font-family:var(--serif)">Payment</h2>
+          <div class="pay-methods" style="margin-bottom:1rem">
+            <div class="pm-chip">VISA</div>
+            <div class="pm-chip">MASTERCARD</div>
+            <div class="pm-chip">APPLE PAY</div>
+            <div class="pm-chip">mada</div>
+            <div class="pm-chip">TABBY</div>
+          </div>
+          <div class="field"><label for="c-card">Card number</label><input id="c-card" inputmode="numeric" placeholder="1234 1234 1234 1234" /></div>
+          <div class="field-2">
+            <div class="field"><label for="c-exp">Expiry</label><input id="c-exp" placeholder="MM / YY" /></div>
+            <div class="field"><label for="c-cvc">CVC</label><input id="c-cvc" inputmode="numeric" placeholder="CVC" /></div>
+          </div>
+          <div class="field"><label for="c-country">Billing country</label>
+            <select id="c-country"><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Qatar</option><option>Oman</option><option>Bahrain</option><option>Kuwait</option></select>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" style="margin-top:var(--s2)">
+            Pay securely — <span id="payBtnTotal">AED 850</span>
+          </button>
+          <div class="reassure">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg>
+            <span>Satisfaction guarantee. <strong>ProCareer is career development, not a placement fee</strong> — we never charge you to get hired.</span>
+          </div>
+        </form>
+      </div>
+
+      <!-- RIGHT: summary -->
+      <aside class="summary" aria-label="Order summary">
+        <div class="row between" style="align-items:baseline">
+          <span class="eyebrow" style="margin:0">Order summary</span>
+        </div>
+        <div class="plan-switch" id="planSwitch" style="margin-top:1rem">
+          <button type="button" data-plan="essentials">Essentials</button>
+          <button type="button" data-plan="plus">Plus</button>
+          <button type="button" data-plan="premium">Premium</button>
+        </div>
+
+        <div class="row between" style="align-items:baseline">
+          <div>
+            <div class="h4" style="font-family:var(--serif);font-size:1.35rem" id="sumName">ProCareer Plus</div>
+            <div style="font-size:.85rem;color:var(--ash)" id="sumTagline">Stand out and get found</div>
+          </div>
+        </div>
+
+        <ul class="sum-deliver" id="sumDeliver"></ul>
+        <div class="sum-turn" id="sumTurn">Turnaround: 4–5 business days</div>
+
+        <!-- upsell -->
+        <div class="upsell" id="upsell" role="button" tabindex="0" aria-pressed="false">
+          <span class="check"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#141414" stroke-width="2.4"><path d="M3 8.5l3 3 7-7"/></svg></span>
+          <div style="flex:1">
+            <div style="font-weight:600;font-size:.95rem">Add a 1:1 mock interview</div>
+            <div style="font-size:.82rem;color:var(--ash)">45 minutes with a senior recruiter · +AED 250</div>
+          </div>
+        </div>
+
+        <div class="summary-line" style="margin-top:1rem"><span id="lineBaseName">ProCareer Plus</span><span id="lineBase">AED 850</span></div>
+        <div class="summary-line hide" id="lineUpsellRow"><span>Mock interview</span><span>AED 250</span></div>
+        <div class="summary-line"><span>VAT (5%)</span><span id="lineVat">AED 43</span></div>
+        <div class="summary-line total"><span>Total</span><span id="lineTotal">AED 893</span></div>
+
+        <p style="font-size:.76rem;color:var(--ash);margin-top:1rem;text-align:center">Illustrative pricing for layout. By paying you agree to our Terms &amp; refund policy.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- success state -->
+<section class="band-bone" id="successWrap">
+  <div class="wrap">
+    <div class="co-success" id="coSuccess">
+      <div class="tick-circle">✓</div>
+      <h1 class="h2">Payment confirmed.</h1>
+      <p class="lede" style="margin:1rem auto 0">Thank you — your <strong id="successPlan">ProCareer Plus</strong> order is in. A senior strategist will email <strong id="successEmail">you</strong> within one business day to kick off, with deliverables back in <span id="successTurn">4–5 business days</span>.</p>
+      <div class="row gap-sm" style="justify-content:center;margin-top:var(--s4);flex-wrap:wrap">
+        <a class="btn btn-ghost-light" href="candidates.html#jobs">Browse active jobs</a>
+        <a class="btn btn-primary" href="index.html">Back to home</a>
+      </div>
+      <p style="font-size:.84rem;color:var(--ash);margin-top:var(--s4)">Remember: this is career development. It never buys or influences placement, and our recruitment service stays free to you.</p>
+    </div>
+  </div>
+</section>
+
+<script src="app.js"></script>
+<script src="premium.js" defer></script>
+<script>
+  const PLANS = {
+    essentials: { name: 'ProCareer Essentials', tagline: 'Get application-ready', price: 450, turn: '3–4 business days',
+      deliver: ['ATS-optimized CV rewrite to UAE standards', 'Cover-letter template', 'Basic LinkedIn alignment'] },
+    plus: { name: 'ProCareer Plus', tagline: 'Stand out and get found', price: 850, turn: '4–5 business days',
+      deliver: ['Everything in Essentials', 'Full LinkedIn optimization', 'One 30-min career strategy call'] },
+    premium: { name: 'ProCareer Premium', tagline: 'Executive & leadership', price: 1800, turn: '5–7 business days',
+      deliver: ['Executive CV for leadership roles', 'Senior LinkedIn branding', 'DISC profile + 60-min debrief', 'Gulf target-company mapping'] },
+  };
+  const UPSELL = 250;
+  const params = new URLSearchParams(location.search);
+  let plan = PLANS[params.get('plan')] ? params.get('plan') : 'plus';
+  let upsellOn = false;
+
+  const fmt = n => 'AED ' + n.toLocaleString('en-US');
+  const tick = '<svg width="15" height="15" style="color:var(--amber-deep);margin-top:2px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>';
+
+  function render() {
+    const p = PLANS[plan];
+    document.getElementById('sumName').textContent = p.name;
+    document.getElementById('sumTagline').textContent = p.tagline;
+    document.getElementById('sumTurn').textContent = 'Turnaround: ' + p.turn;
+    document.getElementById('lineBaseName').textContent = p.name;
+    document.getElementById('lineBase').textContent = fmt(p.price);
+    document.getElementById('sumDeliver').innerHTML = p.deliver.map(d => `<li>${tick}<span>${d}</span></li>`).join('');
+    // plan switch active
+    document.querySelectorAll('#planSwitch button').forEach(b => b.classList.toggle('on', b.dataset.plan === plan));
+    // upsell row
+    document.getElementById('lineUpsellRow').classList.toggle('hide', !upsellOn);
+    document.getElementById('upsell').classList.toggle('on', upsellOn);
+    document.getElementById('upsell').setAttribute('aria-pressed', upsellOn);
+    // totals
+    const sub = p.price + (upsellOn ? UPSELL : 0);
+    const vat = Math.round(sub * 0.05);
+    document.getElementById('lineVat').textContent = fmt(vat);
+    document.getElementById('lineTotal').textContent = fmt(sub + vat);
+    document.getElementById('payBtnTotal').textContent = fmt(sub + vat);
+  }
+
+  document.getElementById('planSwitch').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; plan = b.dataset.plan; render();
+  });
+  const upsellEl = document.getElementById('upsell');
+  function toggleUpsell() { upsellOn = !upsellOn; render(); }
+  upsellEl.addEventListener('click', toggleUpsell);
+  upsellEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleUpsell(); } });
+
+  document.getElementById('payForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const p = PLANS[plan];
+    document.getElementById('successPlan').textContent = p.name;
+    document.getElementById('successTurn').textContent = p.turn;
+    const email = document.getElementById('c-email').value;
+    document.getElementById('successEmail').textContent = email || 'you';
+    document.getElementById('checkoutMain').style.display = 'none';
+    document.getElementById('coSuccess').classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  render();
+</script>
+</body>
+</html>
