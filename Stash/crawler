@@ -1,0 +1,476 @@
+"""Crawl digitalzentrum-kaiserslautern.de and export clean text JSON."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from html.parser import HTMLParser
+from pathlib import Path
+from typing import Callable
+from urllib.parse import (
+    urljoin,
+    urlparse,
+    urlunparse,
+    urldefrag,
+    parse_qsl,
+    urlencode,
+)
+import hashlib
+import json
+import logging
+import re
+import time
+import urllib.request
+import urllib.robotparser
+
+from .config import Settings
+
+LOGGER = logging.getLogger(__name__)
+
+DEFAULT_BASE_URL = "http://127.0.0.1:5501/"
+_FILENAME_PREFIX = "Kirah-"
+
+
+_SKIP_TAGS = {
+    "script",
+    "style",
+    "nav",
+    "header",
+    "footer",
+    "noscript",
+    "svg",
+}
+
+_TEXT_TAGS = {
+    "p",
+    "li",
+    "span",
+    "div",
+    "section",
+    "article",
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+}
+
+
+@dataclass(slots=True)
+class PageContent:
+    url: str
+    title: str | None
+    text: str
+    description: str | None = None
+
+
+class _PageParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.links: set[str] = set()
+        self._title_parts: list[str] = []
+        self._desc: str | None = None
+        self._text_parts: list[str] = []
+        self._stack: list[str] = []
+        self._skip_depth = 0
+        self._in_title = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        tag = tag.lower()
+        self._stack.append(tag)
+        if tag in _SKIP_TAGS:
+            self._skip_depth += 1
+
+        if tag == "a":
+            href: str | None = None
+            for key, value in attrs:
+                if key.lower() == "href" and value:
+                    href = value
+                    break
+            if href:
+                self.links.add(href)
+
+        if tag == "title":
+            self._in_title = True
+
+        if tag == "meta":
+            name: str | None = None
+            content: str | None = None
+            for key, value in attrs:
+                key_lower = key.lower()
+                if key_lower == "name":
+                    name = (value or "").lower()
+                elif key_lower == "content":
+                    content = value
+            if name == "description" and content and not self._desc:
+                self._desc = content.strip()
+
+    def handle_endtag(self, tag: str) -> None:
+        tag = tag.lower()
+        if self._stack:
+            self._stack.pop()
+        if tag in _SKIP_TAGS and self._skip_depth > 0:
+            self._skip_depth -= 1
+        if tag == "title":
+            self._in_title = False
+
+    def handle_data(self, data: str) -> None:
+        if self._in_title:
+            self._title_parts.append(data)
+            return
+        if self._skip_depth > 0:
+            return
+        if not self._stack:
+            return
+        if not any(tag in _TEXT_TAGS for tag in self._stack):
+            return
+
+        cleaned = " ".join(data.split())
+        if cleaned:
+            self._text_parts.append(cleaned)
+
+    def page(self, url: str) -> PageContent:
+        raw_title = " ".join(self._title_parts)
+        title = " ".join(raw_title.split()) or None
+        text = " ".join(self._text_parts)
+        return PageContent(url=url, title=title, text=text, description=self._desc)
+
+
+def parse_html(url: str, html: str) -> PageContent:
+    parser = _PageParser()
+    parser.feed(html)
+    return parser.page(url)
+
+
+def _read_html(
+    response: urllib.response.addinfourl, *, max_bytes: int = 1_500_000
+) -> bytes | None:
+    """Return HTML bytes without waiting for the server to fully finish streaming."""
+
+    chunks: list[bytes] = []
+    total = 0
+    closing_found = False
+    while total < max_bytes:
+        chunk = response.read(min(65536, max_bytes - total))
+        if not chunk:
+            break
+        chunks.append(chunk)
+        total += len(chunk)
+        lowered = chunk.lower()
+        if b"</html" in lowered or b"</body" in lowered:
+            closing_found = True
+            break
+
+    if not chunks:
+        return None
+    if not closing_found and total >= max_bytes:
+        LOGGER.debug(
+            "Reached read limit (%d bytes) before closing tag; truncating", max_bytes
+        )
+    return b"".join(chunks)
+
+
+def _is_html_like(path: str) -> bool:
+    lower = path.lower()
+    for ext in (
+        ".pdf",
+        ".jpg",
+        ".jpeg",
+        ".png",
+        ".gif",
+        ".webp",
+        ".svg",
+        ".zip",
+        ".mp3",
+        ".wav",
+        ".mp4",
+        ".mov",
+        ".avi",
+        ".doc",
+        ".docx",
+        ".ppt",
+        ".pptx",
+        ".xls",
+        ".xlsx",
+        ".xml",
+        ".rss",
+        ".json",
+        ".ics",
+    ):
+        if lower.endswith(ext):
+            return False
+    return True
+
+
+def should_include_path(path: str) -> bool:
+    lower = path.lower()
+    if any(segment in lower for segment in ("/tag/", "/tags/", "/schlagwort/")):
+        return False
+    if any(segment in lower for segment in ("/category/", "/kategorie/")):
+        return False
+    if "/unser-angebot" in lower:
+        return False
+    if "/author/" in lower:
+        return False
+    if lower.endswith("/feed/") or lower.endswith("/feed"):
+        return False
+    if lower.startswith("/wp-json") or "/wp-admin" in lower:
+        return False
+    if lower.startswith("/wp-content/") or lower.startswith("/wp-includes/"):
+        return False
+    return True
+
+
+def normalize_url(base_url: str, href: str) -> str | None:
+    if not href:
+        return None
+    if href.startswith("mailto:") or href.startswith("tel:"):
+        return None
+
+    absolute = urljoin(base_url, href)
+    parsed = urlparse(absolute)
+    if parsed.scheme not in {"http", "https"}:
+        return None
+
+    base_host = urlparse(base_url).netloc
+    if parsed.netloc != base_host:
+        return None
+
+    if not _is_html_like(parsed.path):
+        return None
+    if not should_include_path(parsed.path or "/"):
+        return None
+
+    parsed, _ = urldefrag(parsed.geturl())
+    parsed = urlparse(parsed)
+
+    if parsed.query:
+        pairs = [
+            (key, value)
+            for key, value in parse_qsl(parsed.query, keep_blank_values=False)
+            if not key.lower().startswith("utm_")
+        ]
+        parsed = parsed._replace(query=urlencode(pairs, doseq=True))
+
+    path = parsed.path or "/"
+    if path != "/" and path.endswith("/"):
+        path = path.rstrip("/")
+    parsed = parsed._replace(path=path)
+
+    return urlunparse(parsed)
+
+
+def crawl_site(
+    base_url: str = DEFAULT_BASE_URL,
+    *,
+    max_pages: int = 100,
+    user_agent: str = "digitalzentrum-crawler",
+    existing_slugs: set[str] | None = None,
+    on_new_page: Callable[[str, PageContent], None] | None = None,
+) -> list[tuple[str, PageContent]]:
+    parsed_base = urlparse(base_url)
+    if not parsed_base.scheme or not parsed_base.netloc:
+        raise ValueError("base_url must be an absolute URL")
+
+    robots_url = urljoin(base_url, "/robots.txt")
+    rp = urllib.robotparser.RobotFileParser()
+    rp.set_url(robots_url)
+    try:
+        rp.read()
+    except Exception:
+        rp = urllib.robotparser.RobotFileParser()
+
+    to_visit: list[str] = []
+    seen: set[str] = set()
+
+    start = normalize_url(base_url, base_url)
+    if start:
+        to_visit.append(start)
+
+    skip_slugs = set(existing_slugs or [])
+    pages: list[tuple[str, PageContent]] = []
+    target_new = max_pages
+    max_attempts = max(target_new * 3, 30)
+    attempts = 0
+
+    while (
+        to_visit
+        and len(pages) < target_new
+        and attempts < max_attempts
+    ):
+        url = to_visit.pop(0)
+        if url in seen:
+            continue
+        seen.add(url)
+        attempts += 1
+
+        try:
+            if rp.default_entry and not rp.can_fetch(user_agent, url):
+                LOGGER.info("Robots.txt disallows %s; skipping", url)
+                continue
+        except Exception:
+            pass
+
+        request = urllib.request.Request(
+            url,
+            headers={"User-Agent": user_agent},
+        )
+
+        html_bytes: bytes | None = None
+        last_error: Exception | None = None
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(request, timeout=20) as response:
+                    content_type = response.headers.get("Content-Type", "").lower()
+                    if "text/html" not in content_type:
+                        html_bytes = None
+                    else:
+                        html_bytes = _read_html(response)
+                    last_error = None
+                    break
+            except Exception as exc:  # pragma: no cover - network flakiness
+                last_error = exc
+                LOGGER.warning(
+                    "Failed to fetch %s (attempt %d/3): %s", url, attempt + 1, exc
+                )
+                time.sleep(1.0 + attempt * 1.0)
+
+        if html_bytes is None:
+            if last_error is not None:
+                LOGGER.warning("Giving up on %s after repeated failures", url)
+            continue
+
+        html = html_bytes.decode("utf-8", errors="ignore")
+        parser = _PageParser()
+        parser.feed(html)
+        page = parser.page(url)
+        if len(page.text.split()) < 80:
+            continue
+
+        slug = slugify_url(page.url)
+        is_new = slug not in skip_slugs
+        if is_new:
+            pages.append((slug, page))
+            skip_slugs.add(slug)
+            if on_new_page:
+                try:
+                    on_new_page(slug, page)
+                except Exception as exc:  # pragma: no cover - defensive logging
+                    LOGGER.warning("on_new_page callback failed for %s: %s", slug, exc)
+            if len(pages) >= target_new:
+                break
+
+        for raw_href in parser.links:
+            normalized = normalize_url(base_url, raw_href)
+            if not normalized:
+                continue
+            if normalized in seen or normalized in to_visit:
+                continue
+            if len(to_visit) >= max_attempts:
+                continue
+            to_visit.append(normalized)
+
+        time.sleep(0.5)
+
+    LOGGER.info(
+        "Crawled %d new page(s) (visited %d unique URLs) from %s",
+        len(pages),
+        attempts,
+        base_url,
+    )
+    return pages
+
+
+def slugify_url(url: str) -> str:
+    parsed = urlparse(url)
+    path = parsed.path.strip("/") or "home"
+    slug = path.lower().replace("/", "-")
+    slug = re.sub(r"[^a-z0-9-]+", "-", slug)
+    slug = re.sub(r"-+", "-", slug).strip("-") or "page"
+    if parsed.query:
+        query = re.sub(r"[^a-z0-9-]+", "-", parsed.query.lower())
+        query = re.sub(r"-+", "-", query).strip("-")
+        if query:
+            slug = f"{slug}-{query}"
+
+    slug = slug[:60].strip("-")
+    digest = hashlib.sha1(url.encode("utf-8")).hexdigest()[:8]
+    if slug:
+        return f"{slug}-{digest}"
+    return digest
+
+
+def _existing_slugs(output_dir: Path) -> set[str]:
+    if not output_dir.exists():
+        return set()
+    slugs: set[str] = set()
+    for file in output_dir.glob(f"{_FILENAME_PREFIX}*.json"):
+        if not file.is_file():
+            continue
+        stem = file.stem
+        if stem.startswith(_FILENAME_PREFIX):
+            slugs.add(stem[len(_FILENAME_PREFIX) :])
+    return slugs
+
+
+def _save_page_json(
+    output_dir: Path,
+    base_url: str,
+    slug: str,
+    page: PageContent,
+) -> Path:
+    payload = {
+        "source": base_url,
+        "results": [
+            {
+                "id": slug,
+                "title": page.title or slug,
+                "url": page.url,
+                "author": None,
+                "text": page.text,
+            }
+        ],
+    }
+    output_dir.mkdir(parents=True, exist_ok=True)
+    output_path = output_dir / f"{_FILENAME_PREFIX}{slug}.json"
+    output_path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    return output_path
+
+
+def crawl_and_save(
+    settings: Settings,
+    *,
+    base_url: str = DEFAULT_BASE_URL,
+    max_pages: int = 100,
+    output_subdir: str = "digitalzentrum",
+) -> list[Path]:
+    files_dir = settings.files_directory
+    target_dir = files_dir / output_subdir
+    existing = _existing_slugs(target_dir)
+    saved_paths: list[Path] = []
+
+    def _save(slug: str, page: PageContent) -> None:
+        output_path = _save_page_json(target_dir, base_url, slug, page)
+        saved_paths.append(output_path)
+        LOGGER.info("Saved page %s -> %s", slug, output_path)
+
+    crawl_site(
+        base_url=base_url,
+        max_pages=max_pages,
+        existing_slugs=existing,
+        on_new_page=_save,
+    )
+    LOGGER.info("Saved %d new page(s) to %s", len(saved_paths), target_dir)
+    return saved_paths
+
+
+__all__ = [
+    "PageContent",
+    "crawl_site",
+    "crawl_and_save",
+    "normalize_url",
+    "should_include_path",
+    "parse_html",
+    "slugify_url",
+]

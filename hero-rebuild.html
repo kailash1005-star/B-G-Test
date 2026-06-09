@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Black &amp; Grey HR — Recruitment Sage · Dubai &amp; the GCC</title>
+<meta name="description" content="Specialist talent acquisition and executive search across the UAE and the GCC. Fast. Precise. Confidential. Human." />
+<link rel="canonical" href="https://black-grey.com/" />
+<meta property="og:title" content="Black &amp; Grey HR — Recruitment Sage · Dubai &amp; the GCC" />
+<meta property="og:image" content="https://black-grey.com/logo.jpg" />
+<link rel="icon" href="logo.jpg" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+<!-- GSAP core -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+
+<style>
+/* ━━━━━━━━━━━━━━━━━ RESET & TOKENS ━━━━━━━━━━━━━━━━━ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0B0907;--deep:#111009;--mid:#1D1B15;--mist:#33302A;
+  --ash:#5A5750;--dust:#807D74;--cream:#EDE8DC;--cream-dk:#B8B3A7;
+  --amber:#C4902A;--amber-lt:#EDB84A;--amber-dk:#7A5818;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --ease2:cubic-bezier(.22,1,.36,1);
+}
+html,body{height:100%;overflow-x:hidden}
+body{
+  font-family:var(--sans);background:var(--black);color:var(--cream);
+  -webkit-font-smoothing:antialiased;cursor:none;
+}
+a{text-decoration:none}
+@media(hover:none){body{cursor:auto}.cursor,.cursor-dot{display:none!important}}
+
+/* ━━━━━━━━━━━━━━━━━ CURSOR ━━━━━━━━━━━━━━━━━ */
+.cursor{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;will-change:transform}
+.cursor-circle{
+  width:36px;height:36px;border:1px solid rgba(196,144,42,.65);border-radius:50%;
+  transform:translate(-50%,-50%) scale(1);
+  transition:transform .35s var(--ease),border-color .35s,width .35s,height .35s;
+}
+.cursor-dot{
+  position:fixed;top:0;left:0;width:4px;height:4px;background:var(--amber-lt);
+  border-radius:50%;transform:translate(-50%,-50%);z-index:9999;pointer-events:none;will-change:transform;
+}
+body.cursor-hover .cursor-circle{width:60px;height:60px;border-color:rgba(196,144,42,.3)}
+
+/* ━━━━━━━━━━━━━━━━━ CANVAS & OVERLAYS ━━━━━━━━━━━━━━━━━ */
+#stage{position:fixed;inset:0;z-index:0;pointer-events:none;display:block}
+
+.overlay-grain{
+  position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)' opacity='0.05'/%3E%3C/svg%3E");
+}
+.overlay-vignette{
+  position:fixed;inset:0;z-index:2;pointer-events:none;
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 45%,transparent 0%,rgba(0,0,0,.75) 100%),
+    linear-gradient(to bottom,rgba(0,0,0,.5) 0%,transparent 18%,transparent 72%,rgba(0,0,0,.65) 100%);
+}
+
+/* ━━━━━━━━━━━━━━━━━ NAV ━━━━━━━━━━━━━━━━━ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;height:80px;
+  padding:0 clamp(1.8rem,5vw,5rem);display:flex;align-items:center;justify-content:space-between;
+  transition:background .6s ease,backdrop-filter .6s ease;
+  visibility:hidden;
+}
+nav.is-scrolled{
+  background:rgba(11,9,7,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(255,255,255,.04);
+}
+.nav-brand{display:flex;align-items:center;gap:.85rem;cursor:none}
+.nav-logo{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid rgba(196,144,42,.4);display:block}
+.nav-wordmark{font-family:var(--serif);font-size:1.05rem;font-weight:500;letter-spacing:.04em;color:var(--cream)}
+.nav-wordmark span{color:var(--amber-lt)}
+
+.nav-links{display:flex;list-style:none;gap:2.8rem}
+.nav-links a{
+  font-size:.7rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(237,232,220,.45);transition:color .25s;cursor:none;
+}
+.nav-links a:hover{color:var(--cream)}
+
+.nav-action{
+  font-size:.7rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--black);background:var(--amber);padding:.6rem 1.7rem;
+  transition:background .25s,transform .25s;cursor:none;
+}
+.nav-action:hover{background:var(--amber-lt);transform:translateY(-1px)}
+@media(max-width:860px){.nav-links{display:none}}
+
+/* ━━━━━━━━━━━━━━━━━ HERO ━━━━━━━━━━━━━━━━━ */
+.hero{position:relative;z-index:10;min-height:100svh;display:flex;flex-direction:column}
+.hero-stage{
+  flex:1;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:80px clamp(2rem,6vw,6.5rem) clamp(2.5rem,5vh,4rem);
+}
+
+/* eyebrow */
+.eyebrow-wrap{display:flex;align-items:center;gap:1rem;margin-bottom:clamp(1.2rem,3vh,2rem);visibility:hidden}
+.eyebrow-rule{width:24px;height:1px;background:var(--amber);flex-shrink:0;transform-origin:left}
+.eyebrow-text{font-size:.65rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--amber)}
+
+/* headline */
+.hero-h1{
+  font-family:var(--serif);font-weight:300;line-height:.93;letter-spacing:-.025em;max-width:1100px;
+  perspective:800px;
+}
+.hl{display:block;overflow:hidden}
+.hl-inner{display:block;will-change:transform,filter;visibility:hidden}
+
+/* character spans created by JS */
+.char{display:inline-block;will-change:transform,opacity,filter}
+
+.hl-tag{
+  font-size:clamp(1rem,1.5vw,1.3rem);font-style:italic;font-weight:400;
+  color:rgba(237,232,220,.45);padding-bottom:.4rem;
+}
+.hl-giant{font-size:clamp(4.8rem,9.5vw,11rem);color:var(--cream);line-height:.9}
+.hl-giant-gold{
+  font-size:clamp(4.8rem,9.5vw,11rem);color:var(--amber-lt);
+  font-style:italic;line-height:.9;position:relative;
+}
+/* shimmer sweep overlay */
+.hl-giant-gold .shimmer{
+  position:absolute;top:0;bottom:0;width:120px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);
+  pointer-events:none;z-index:5;left:-120px;
+}
+.hl-mid{font-size:clamp(3rem,5.5vw,6.5rem);color:rgba(237,232,220,.82);line-height:.95}
+
+/* sub + scroll */
+.hero-sub{
+  font-size:clamp(.8rem,.95vw,.95rem);font-weight:300;line-height:1.75;
+  color:var(--dust);max-width:420px;margin-top:clamp(1.2rem,3vh,2rem);visibility:hidden;
+}
+.scroll-cue{
+  margin-top:clamp(1.5rem,4vh,3rem);display:inline-flex;align-items:center;gap:1rem;
+  cursor:none;visibility:hidden;
+}
+.scroll-line-track{
+  width:1px;height:52px;background:rgba(196,144,42,.12);position:relative;overflow:hidden;border-radius:1px;
+}
+.scroll-line-runner{
+  position:absolute;top:0;left:0;width:100%;height:40%;
+  background:linear-gradient(to bottom,transparent,var(--amber),transparent);
+  animation:scrollRun 2.8s ease-in-out infinite;
+}
+@keyframes scrollRun{
+  0%{transform:translateY(-100%)}
+  55%{transform:translateY(250%)}
+  55.01%,100%{transform:translateY(-100%)}
+}
+.scroll-text{font-size:.6rem;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:rgba(237,232,220,.2)}
+
+/* ━━━━━━━━━━━━━━━━━ GATEWAY ━━━━━━━━━━━━━━━━━ */
+.gateway{
+  position:relative;z-index:20;
+  border-top:1px solid rgba(255,255,255,.06);
+  visibility:hidden;
+  background:rgba(11,9,7,.35);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+
+/* stats ribbon */
+.stats-ribbon{
+  display:flex;align-items:center;gap:0;
+  border-bottom:1px solid rgba(255,255,255,.04);
+  padding:0 clamp(2rem,6vw,6.5rem);overflow-x:auto;scrollbar-width:none;
+}
+.stats-ribbon::-webkit-scrollbar{display:none}
+
+.stat-block{
+  flex:1;min-width:100px;padding:1rem 0;display:flex;flex-direction:column;gap:.2rem;position:relative;
+}
+.stat-block+.stat-block::before{
+  content:'';position:absolute;left:0;top:20%;bottom:20%;width:1px;background:rgba(255,255,255,.08);
+}
+.stat-n{
+  font-family:var(--serif);font-size:clamp(1.1rem,2vw,1.55rem);font-weight:300;
+  color:var(--cream);line-height:1;padding-left:1.5rem;
+}
+.stat-n sup{font-size:.55em;vertical-align:super;margin-left:1px}
+.stat-l{
+  font-size:.58rem;font-weight:400;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ash);padding-left:1.5rem;
+}
+
+/* routes */
+.routes{display:grid;grid-template-columns:1fr 1fr}
+.route{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:clamp(1.4rem,3.5vh,2rem) clamp(2rem,6vw,6.5rem);
+  background:rgba(255,255,255,.018);border-right:1px solid rgba(255,255,255,.05);
+  cursor:none;position:relative;overflow:hidden;transition:background .4s ease;
+}
+.route:last-child{border-right:none}
+.route::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--amber),transparent);
+  transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease);
+}
+.route:hover{background:rgba(196,144,42,.04)}
+.route:hover::before{transform:scaleX(1)}
+.route:hover .route-arrow{transform:translateX(6px);color:var(--amber-lt)}
+
+.route-cat{
+  font-size:.6rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:.35rem;
+}
+.route-title{
+  font-family:var(--serif);font-size:clamp(1.05rem,1.8vw,1.4rem);font-weight:400;
+  color:var(--cream);letter-spacing:.01em;
+}
+.route-arrow{
+  font-size:1.3rem;color:rgba(237,232,220,.2);
+  transition:transform .35s var(--ease),color .3s;flex-shrink:0;line-height:1;
+}
+
+@media(max-width:600px){
+  .routes{grid-template-columns:1fr}
+  .route{border-right:none;border-bottom:1px solid rgba(255,255,255,.05)}
+  .route:last-child{border-bottom:none}
+  .stats-ribbon{padding:0 2rem}
+  .hero-stage{padding-inline:2rem}
+}
+
+/* ━━━━━━━━━━━━━━━━━ REDUCED MOTION ━━━━━━━━━━━━━━━━━ */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:.01ms!important;transition-duration:.01ms!important}
+  .hl-inner,.hero-sub,.scroll-cue,.gateway,.eyebrow-wrap,nav{visibility:visible!important;opacity:1!important}
+  .char{opacity:1!important;transform:none!important;filter:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ── CURSOR ──────────────────────────────────────────── -->
+<div class="cursor" id="cursor-ring"><div class="cursor-circle"></div></div>
+<div class="cursor-dot" id="cursor-dot"></div>
+
+<!-- ── CANVAS ─────────────────────────────────────────── -->
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<!-- ── OVERLAYS ───────────────────────────────────────── -->
+<div class="overlay-vignette" aria-hidden="true"></div>
+<div class="overlay-grain" aria-hidden="true"></div>
+
+<!-- ── NAV ────────────────────────────────────────────── -->
+<nav id="site-nav" aria-label="Main navigation">
+  <a href="/" class="nav-brand" aria-label="Black &amp; Grey HR homepage">
+    <img src="logo.jpg" alt="" class="nav-logo" width="36" height="36" aria-hidden="true" />
+    <span class="nav-wordmark">Black &amp; <span>Grey</span> HR</span>
+  </a>
+  <ul class="nav-links" role="list">
+    <li><a href="employers.html">For Employers</a></li>
+    <li><a href="candidates.html">For Candidates</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="insights.html">Insights</a></li>
+  </ul>
+  <a href="contact.html" class="nav-action">Get in touch</a>
+</nav>
+
+<!-- ── HERO ───────────────────────────────────────────── -->
+<main>
+<section class="hero" aria-label="Hero">
+
+  <div class="hero-stage">
+
+    <div class="eyebrow-wrap" aria-label="Recruitment Sage — UAE and the GCC">
+      <span class="eyebrow-rule" aria-hidden="true"></span>
+      <span class="eyebrow-text">UAE · GCC · Executive Search</span>
+    </div>
+
+    <h1 class="hero-h1" aria-label="Placing exceptional talent across the GCC">
+      <span class="hl"><span class="hl-inner hl-tag" data-split="words">The craft of</span></span>
+      <span class="hl"><span class="hl-inner hl-giant" data-split="chars">placing</span></span>
+      <span class="hl"><span class="hl-inner hl-giant-gold" data-split="chars">exceptional<span class="shimmer" aria-hidden="true"></span></span></span>
+      <span class="hl"><span class="hl-inner hl-mid" data-split="words">talent.</span></span>
+    </h1>
+
+    <p class="hero-sub">
+      A 50-strong specialist team across six GCC markets.
+      Talent sourced from 30 nations.
+      Fast, precise, and always confidential.
+    </p>
+
+    <a href="#services" class="scroll-cue" aria-label="Scroll to learn more">
+      <div class="scroll-line-track" aria-hidden="true"><div class="scroll-line-runner"></div></div>
+      <span class="scroll-text">Explore</span>
+    </a>
+
+  </div>
+
+  <!-- gateway -->
+  <div class="gateway" aria-label="Gateway navigation">
+    <div class="stats-ribbon" role="region" aria-label="Key statistics">
+      <div class="stat-block"><span class="stat-n"><span class="counter" data-target="4800">0</span><sup>+</sup></span><span class="stat-l">Placements</span></div>
+      <div class="stat-block"><span class="stat-n"><span class="counter" data-target="50">0</span><sup>+</sup></span><span class="stat-l">Specialists</span></div>
+      <div class="stat-block"><span class="stat-n"><span class="counter" data-target="6">0</span></span><span class="stat-l">GCC Markets</span></div>
+      <div class="stat-block"><span class="stat-n"><span class="counter" data-target="30">0</span><sup>+</sup></span><span class="stat-l">Countries</span></div>
+      <div class="stat-block"><span class="stat-n">2016</span><span class="stat-l">Founded Dubai</span></div>
+    </div>
+    <nav class="routes" aria-label="Choose your path">
+      <a class="route" href="employers.html">
+        <div class="route-info"><div class="route-cat">Employers</div><div class="route-title">I need to hire talent</div></div>
+        <span class="route-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="route" href="candidates.html">
+        <div class="route-info"><div class="route-cat">Candidates</div><div class="route-title">I&rsquo;m looking for a role</div></div>
+        <span class="route-arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
+  </div>
+
+</section>
+</main>
+
+<script>
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PARTICLE NETWORK ENGINE
+   Warm amber nodes connected by flowing lines — a visual
+   metaphor for connecting talent to opportunity.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+(function ParticleNetwork() {
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0;
+
+  /* mouse state (smoothed) */
+  const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999 };
+  window.addEventListener('mousemove', e => { mouse.tx = e.clientX; mouse.ty = e.clientY; }, { passive: true });
+
+  /* palette (rgb strings for rgba()) */
+  const COLORS = [
+    '196,144,42',   /* amber */
+    '237,184,74',   /* amber-lt */
+    '255,216,110',  /* gold */
+    '237,232,220',  /* cream */
+    '180,130,50'    /* warm deep */
+  ];
+
+  /* layer configs: [count, radiusMin, radiusMax, alphaMin, alphaMax, speed, parallaxStrength] */
+  const LAYERS = [
+    { n: 24, rMin: 1.2, rMax: 2.2, aMin: 0.10, aMax: 0.28, spd: 0.12, px: 12  },
+    { n: 18, rMin: 1.8, rMax: 3.2, aMin: 0.18, aMax: 0.42, spd: 0.25, px: 28  },
+    { n: 12, rMin: 2.5, rMax: 4.0, aMin: 0.28, aMax: 0.60, spd: 0.40, px: 48  }
+  ];
+
+  const CONNECT_DIST = 130;
+  const MOUSE_RADIUS = 220;
+
+  /* ── Particle class ── */
+  class P {
+    constructor(li) {
+      this.li = li;
+      const c = LAYERS[li];
+      this.r = c.rMin + Math.random() * (c.rMax - c.rMin);
+      this.baseAlpha = c.aMin + Math.random() * (c.aMax - c.aMin);
+      this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+      this.phase = Math.random() * Math.PI * 2;
+      this.phaseSpd = 0.0008 + Math.random() * 0.002;
+      this.spawn(true);
+    }
+    spawn(init) {
+      const c = LAYERS[this.li];
+      if (init) {
+        this.x = Math.random() * W;
+        this.y = Math.random() * H;
+      } else {
+        /* enter from a random edge */
+        const edge = Math.random();
+        if (edge < 0.25)      { this.x = -10;   this.y = Math.random() * H; }
+        else if (edge < 0.5)  { this.x = W + 10; this.y = Math.random() * H; }
+        else if (edge < 0.75) { this.x = Math.random() * W; this.y = -10; }
+        else                  { this.x = Math.random() * W; this.y = H + 10; }
+      }
+      this.vx = (Math.random() - 0.5) * c.spd;
+      this.vy = (Math.random() - 0.5) * c.spd;
+    }
+    update(dt) {
+      const k = dt * 0.06;
+      this.x += this.vx * k;
+      this.y += this.vy * k;
+      this.phase += this.phaseSpd * dt;
+
+      /* mouse attraction (gentle) */
+      const dx = mouse.x - this.x, dy = mouse.y - this.y;
+      const d = Math.sqrt(dx * dx + dy * dy);
+      if (d < MOUSE_RADIUS && d > 1) {
+        const f = (MOUSE_RADIUS - d) / MOUSE_RADIUS * 0.0006 * dt;
+        this.vx += (dx / d) * f;
+        this.vy += (dy / d) * f;
+      }
+
+      /* soft speed limit */
+      const spd = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+      const maxSpd = LAYERS[this.li].spd * 1.8;
+      if (spd > maxSpd) { this.vx *= maxSpd / spd; this.vy *= maxSpd / spd; }
+
+      /* wrap / respawn */
+      const m = 30;
+      if (this.x < -m || this.x > W + m || this.y < -m || this.y > H + m) this.spawn(false);
+    }
+    alpha() {
+      const pulse = 0.7 + 0.3 * Math.sin(this.phase);
+      return this.baseAlpha * pulse;
+    }
+  }
+
+  /* ── State ── */
+  let particles = [];
+  let last = performance.now();
+  /* normalized mouse for parallax (–0.5 … +0.5) */
+  let nmx = 0, nmy = 0;
+
+  function init() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    particles = [];
+    LAYERS.forEach((cfg, li) => { for (let i = 0; i < cfg.n; i++) particles.push(new P(li)); });
+  }
+
+  /* ── Connections ── */
+  function drawConnections() {
+    for (let i = 0; i < particles.length; i++) {
+      const a = particles[i];
+      const ax = a.x + nmx * LAYERS[a.li].px;
+      const ay = a.y + nmy * LAYERS[a.li].px;
+      for (let j = i + 1; j < particles.length; j++) {
+        const b = particles[j];
+        if (Math.abs(a.li - b.li) > 1) continue;
+        const bx = b.x + nmx * LAYERS[b.li].px;
+        const by = b.y + nmy * LAYERS[b.li].px;
+        const dx = ax - bx, dy = ay - by;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < CONNECT_DIST) {
+          const opacity = (1 - dist / CONNECT_DIST) * 0.09;
+          ctx.beginPath();
+          ctx.moveTo(ax, ay);
+          ctx.lineTo(bx, by);
+          ctx.strokeStyle = 'rgba(196,144,42,' + opacity + ')';
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  /* ── Mouse ambient glow ── */
+  function drawMouseGlow() {
+    if (mouse.x < -999) return;
+    const g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 280);
+    g.addColorStop(0, 'rgba(196,144,42,0.035)');
+    g.addColorStop(1, 'rgba(196,144,42,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(mouse.x, mouse.y, 280, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  /* ── Warm ambient light (center-bottom stage light) ── */
+  function drawAmbient() {
+    const g = ctx.createRadialGradient(W * 0.35, H * 0.7, 0, W * 0.35, H * 0.7, Math.max(W, H) * 0.6);
+    g.addColorStop(0, 'rgba(160,100,20,0.035)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  /* ── Frame loop ── */
+  function frame(now) {
+    const dt = Math.min(now - last, 50);
+    last = now;
+
+    /* smooth mouse */
+    mouse.x += (mouse.tx - mouse.x) * 0.06;
+    mouse.y += (mouse.ty - mouse.y) * 0.06;
+
+    /* normalized mouse for parallax */
+    nmx += (((mouse.tx / W) - 0.5) - nmx) * 0.04;
+    nmy += (((mouse.ty / H) - 0.5) - nmy) * 0.04;
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#0B0907';
+    ctx.fillRect(0, 0, W, H);
+
+    /* update all particles */
+    particles.forEach(p => p.update(dt));
+
+    /* draw connections first (behind particles) */
+    drawConnections();
+
+    /* draw particles with parallax offset */
+    particles.forEach(p => {
+      const ox = nmx * LAYERS[p.li].px;
+      const oy = nmy * LAYERS[p.li].px;
+      const x = p.x + ox;
+      const y = p.y + oy;
+      const a = p.alpha();
+      if (a < 0.01) return;
+
+      /* outer glow */
+      const glow = ctx.createRadialGradient(x, y, 0, x, y, p.r * 5);
+      glow.addColorStop(0, 'rgba(' + p.color + ',' + (a * 0.5) + ')');
+      glow.addColorStop(0.5, 'rgba(' + p.color + ',' + (a * 0.12) + ')');
+      glow.addColorStop(1, 'rgba(' + p.color + ',0)');
+      ctx.beginPath();
+      ctx.arc(x, y, p.r * 5, 0, Math.PI * 2);
+      ctx.fillStyle = glow;
+      ctx.fill();
+
+      /* core dot */
+      ctx.beginPath();
+      ctx.arc(x, y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(' + p.color + ',' + Math.min(a * 1.4, 1) + ')';
+      ctx.fill();
+    });
+
+    drawMouseGlow();
+    drawAmbient();
+
+    requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('resize', init, { passive: true });
+  init();
+  requestAnimationFrame(frame);
+})();
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   GSAP MASTER TIMELINE
+   Orchestrates the entire hero entrance sequence.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof gsap === 'undefined') {
+    /* fallback: just show everything if GSAP didn't load */
+    document.querySelectorAll('[style*="visibility"],.hl-inner,.hero-sub,.scroll-cue,.gateway,.eyebrow-wrap,nav')
+      .forEach(el => { el.style.visibility = 'visible'; el.style.opacity = '1'; });
+    return;
+  }
+
+  /* ── Text splitter utility ── */
+  function splitText(el, mode) {
+    const text = el.textContent.trim();
+    /* preserve shimmer span if present */
+    const shimmer = el.querySelector('.shimmer');
+    el.textContent = '';
+    el.setAttribute('aria-label', text);
+
+    const units = mode === 'chars' ? [...text] : text.split(/(\s+)/);
+    const spans = [];
+
+    units.forEach(unit => {
+      const s = document.createElement('span');
+      s.className = 'char';
+      if (/^\s+$/.test(unit)) {
+        s.innerHTML = '&nbsp;';
+        s.style.width = '0.3em';
+      } else {
+        s.textContent = unit;
+      }
+      s.style.display = 'inline-block';
+      el.appendChild(s);
+      spans.push(s);
+    });
+
+    if (shimmer) el.appendChild(shimmer);
+    return spans;
+  }
+
+  /* ── Split headlines ── */
+  const tagSpans  = splitText(document.querySelector('.hl-tag'), 'words');
+  const giantSpans = splitText(document.querySelector('.hl-giant'), 'chars');
+  const goldSpans  = splitText(document.querySelector('.hl-giant-gold'), 'chars');
+  const midSpans   = splitText(document.querySelector('.hl-mid'), 'words');
+
+  /* ── Make elements visible for GSAP control ── */
+  document.querySelectorAll('.hl-inner,.hero-sub,.scroll-cue,.gateway,.eyebrow-wrap,nav')
+    .forEach(el => el.style.visibility = 'visible');
+
+  /* ── Counter animation helper ── */
+  function animateCounters() {
+    document.querySelectorAll('.counter').forEach(el => {
+      const target = parseInt(el.dataset.target, 10);
+      const obj = { val: 0 };
+      gsap.to(obj, {
+        val: target,
+        duration: 1.6,
+        ease: 'power2.out',
+        onUpdate: () => { el.textContent = Math.round(obj.val).toLocaleString(); }
+      });
+    });
+  }
+
+  /* ── Master Timeline ── */
+  const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+
+  tl
+    /* nav */
+    .from('nav', { y: -20, opacity: 0, duration: 0.9 }, 0.2)
+
+    /* eyebrow: line draws, then text appears */
+    .from('.eyebrow-rule', { scaleX: 0, duration: 0.7, ease: 'power3.inOut' }, 0.45)
+    .from('.eyebrow-text', { x: -12, opacity: 0, duration: 0.7 }, 0.65)
+
+    /* line 1: "The craft of" — word-level fade up */
+    .from(tagSpans, {
+      y: '110%', opacity: 0,
+      duration: 0.8,
+      stagger: 0.06
+    }, 0.7)
+
+    /* line 2: "placing" — char-level with blur */
+    .from(giantSpans, {
+      y: '105%', opacity: 0,
+      filter: 'blur(6px)',
+      duration: 0.65,
+      stagger: 0.035
+    }, 0.85)
+
+    /* line 3: "exceptional" — char-level, gold, slightly slower reveal */
+    .from(goldSpans, {
+      y: '105%', opacity: 0,
+      filter: 'blur(8px)',
+      duration: 0.7,
+      stagger: 0.03
+    }, 1.05)
+
+    /* line 4: "talent." — word slide + scale */
+    .from(midSpans, {
+      y: '100%', opacity: 0,
+      scale: 0.92,
+      duration: 0.85
+    }, 1.3)
+
+    /* gold shimmer sweep */
+    .fromTo('.hl-giant-gold .shimmer', { left: '-120px' }, {
+      left: '110%', duration: 1.2, ease: 'power2.inOut'
+    }, 1.8)
+
+    /* gold glow pulse */
+    .fromTo('.hl-giant-gold', { textShadow: '0 0 0px rgba(237,184,74,0)' }, {
+      textShadow: '0 0 60px rgba(237,184,74,0.25)',
+      duration: 1.0,
+      ease: 'power2.out'
+    }, 1.9)
+
+    /* sub paragraph */
+    .from('.hero-sub', { y: 22, opacity: 0, duration: 0.9 }, 1.5)
+
+    /* scroll cue */
+    .from('.scroll-cue', { y: 18, opacity: 0, duration: 0.8 }, 1.7)
+
+    /* gateway panel */
+    .from('.gateway', { y: 50, opacity: 0, duration: 1.1, ease: 'power3.out' }, 1.75)
+
+    /* stat blocks stagger */
+    .from('.stat-block', { y: 15, opacity: 0, duration: 0.6, stagger: 0.08 }, 2.0)
+
+    /* route cards */
+    .from('.route', { y: 12, opacity: 0, duration: 0.7, stagger: 0.12 }, 2.1)
+
+    /* fire counters */
+    .call(animateCounters, [], 2.1)
+  ;
+});
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   CUSTOM CURSOR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+(function CursorEngine() {
+  const ring = document.getElementById('cursor-ring');
+  const dot  = document.getElementById('cursor-dot');
+  let mx = -200, my = -200, rx = -200, ry = -200;
+
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+
+  document.addEventListener('mouseover', e => {
+    if (e.target.closest('a, button, .route, .scroll-cue, .nav-action')) {
+      document.body.classList.add('cursor-hover');
+    }
+  });
+  document.addEventListener('mouseout', e => {
+    if (e.target.closest('a, button, .route, .scroll-cue, .nav-action')) {
+      document.body.classList.remove('cursor-hover');
+    }
+  });
+
+  function tick() {
+    rx += (mx - rx) * 0.10;
+    ry += (my - ry) * 0.10;
+    ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
+    dot.style.transform  = 'translate(' + mx + 'px,' + my + 'px)';
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   NAV SCROLL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+(function() {
+  const nav = document.getElementById('site-nav');
+  const check = () => nav.classList.toggle('is-scrolled', window.scrollY > 30);
+  window.addEventListener('scroll', check, { passive: true });
+})();
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   MAGNETIC HOVER — route cards
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+(function() {
+  document.querySelectorAll('.route').forEach(el => {
+    el.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect();
+      const cx = e.clientX - (r.left + r.width / 2);
+      const cy = e.clientY - (r.top  + r.height / 2);
+      el.style.transform = 'translateX(' + (cx * 0.06) + 'px) translateY(' + (cy * 0.06) + 'px)';
+    });
+    el.addEventListener('mouseleave', () => {
+      el.style.transition = 'transform .5s var(--ease), background .4s ease';
+      el.style.transform  = 'none';
+      setTimeout(() => el.style.transition = '', 500);
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "bg-hr-chatbot",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "RAG chatbot for Black & Grey HR website",
+  "scripts": {
+    "ingest": "node ingest.js",
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.0",
+    "@pinecone-database/pinecone": "^4.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.0",
+    "node-html-parser": "^7.0.1"
+  }
+}
